@@ -1,0 +1,69 @@
+### Test Level 1 - Simple nested call (1 level deep)
+GET http://localhost:3000/test/level1/123
+
+###
+
+### Test Level 2 - Nested call (2 levels deep)
+GET http://localhost:3000/test/level2/456
+
+###
+
+### Test Level 3 - Nested call (3 levels deep)
+GET http://localhost:3000/test/level3/789
+
+###
+
+### Test Level 4 - Nested call (4 levels deep)
+GET http://localhost:3000/test/level4/999
+
+###
+
+### Test Level 5 - Deeply nested call (5 levels deep)
+GET http://localhost:3000/test/level5/1234
+
+###
+
+### Test Complex Workflow - Multiple queries in sequence
+POST http://localhost:3000/test/complex-workflow
+Content-Type: application/json
+
+{
+  "orderId": "order123",
+  "userId": "user456"
+}
+
+###
+
+### Test Parallel Workflow - Batch processing
+POST http://localhost:3000/test/parallel-workflow
+Content-Type: application/json
+
+{
+  "userIds": ["user1", "user2", "user3"]
+}
+
+###
+
+### Test Nested Insert Workflow
+POST http://localhost:3000/test/nested-insert
+Content-Type: application/json
+
+{
+  "userId": "user789",
+  "title": "New Task"
+}
+
+###
+
+### Test Nested Delete Workflow
+DELETE http://localhost:3000/test/nested-delete/task123
+
+###
+
+### Test Multi-Level Nested Workflow - Most complex
+POST http://localhost:3000/test/multi-level-workflow
+Content-Type: application/json
+
+{
+  "userId": "user999"
+}

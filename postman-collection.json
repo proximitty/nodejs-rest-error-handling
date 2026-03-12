@@ -1,0 +1,581 @@
+{
+	"info": {
+		"_postman_id": "nodejs-rest-error-handling-collection",
+		"name": "Node.js REST Error Handling - Call Stack Tracing",
+		"description": "Collection to test nested call stack tracing with PostgreSQL. This demonstrates how errors are logged with complete call paths across multiple nesting levels.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Basic Endpoints",
+			"item": [
+				{
+					"name": "Home",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								""
+							]
+						},
+						"description": "Basic home endpoint"
+					}
+				},
+				{
+					"name": "Get Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/data?input=test123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"data"
+							],
+							"query": [
+								{
+									"key": "input",
+									"value": "test123"
+								}
+							]
+						},
+						"description": "Get data with query parameter"
+					}
+				},
+				{
+					"name": "Insert Data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"column1\": \"value1\",\n  \"column2\": \"value2\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/data",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"data"
+							]
+						},
+						"description": "Insert data into database"
+					}
+				}
+			],
+			"description": "Basic CRUD endpoints"
+		},
+		{
+			"name": "Task Endpoints",
+			"item": [
+				{
+					"name": "Create Task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"column1\": \"task_title\",\n  \"column2\": \"task_description\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/tasks",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"tasks"
+							]
+						},
+						"description": "Create a new task"
+					}
+				},
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/tasks?filter=active",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"tasks"
+							],
+							"query": [
+								{
+									"key": "filter",
+									"value": "active"
+								}
+							]
+						},
+						"description": "Get all tasks with optional filter"
+					}
+				},
+				{
+					"name": "Get User Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/user-tasks/user123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user-tasks",
+								"user123"
+							]
+						},
+						"description": "Get tasks for specific user with details"
+					}
+				}
+			],
+			"description": "Task management endpoints"
+		},
+		{
+			"name": "Nesting Level Tests (1-5 Levels)",
+			"item": [
+				{
+					"name": "Level 1 - Simple Call",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/level1/123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"level1",
+								"123"
+							]
+						},
+						"description": "Test 1 level deep nesting:\nlevel1_fetchUserData → selectAll → pool.query"
+					}
+				},
+				{
+					"name": "Level 2 - Two Levels Deep",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/level2/456",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"level2",
+								"456"
+							]
+						},
+						"description": "Test 2 levels deep nesting:\nlevel2_getUserProfile → level1_fetchUserData → selectAll → pool.query"
+					}
+				},
+				{
+					"name": "Level 3 - Three Levels Deep",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/level3/789",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"level3",
+								"789"
+							]
+						},
+						"description": "Test 3 levels deep nesting:\nlevel3_getUserDashboard → level2_getUserProfile → level1_fetchUserData → selectAll → pool.query"
+					}
+				},
+				{
+					"name": "Level 4 - Four Levels Deep",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/level4/999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"level4",
+								"999"
+							]
+						},
+						"description": "Test 4 levels deep nesting:\nlevel4_generateUserReport → level3_getUserDashboard → level2_getUserProfile → level1_fetchUserData → selectAll → pool.query"
+					}
+				},
+				{
+					"name": "Level 5 - Five Levels Deep (DEEPEST)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/level5/1234",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"level5",
+								"1234"
+							]
+						},
+						"description": "Test 5 levels deep nesting (DEEPEST):\nlevel5_sendUserAnalytics → level4_generateUserReport → level3_getUserDashboard → level2_getUserProfile → level1_fetchUserData → selectAll → pool.query\n\nThis will show the complete 5-level call stack in the error log!"
+					}
+				}
+			],
+			"description": "Test different nesting levels from 1 to 5 levels deep. Each request will trigger a database error that shows the complete call stack in logs/"
+		},
+		{
+			"name": "Complex Workflow Tests",
+			"item": [
+				{
+					"name": "Complex Workflow - Multiple Queries",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": \"order123\",\n  \"userId\": \"user456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/test/complex-workflow",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"complex-workflow"
+							]
+						},
+						"description": "Complex workflow that performs:\n1. SELECT order data\n2. Fetch user analytics (5 levels deep)\n3. UPDATE order with analytics\n\nMultiple DB queries in sequence - see which one fails!"
+					}
+				},
+				{
+					"name": "Parallel Workflow - Batch Process",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userIds\": [\"user1\", \"user2\", \"user3\"]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/test/parallel-workflow",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"parallel-workflow"
+							]
+						},
+						"description": "Batch process multiple users in a loop.\nEach user triggers a 3-level deep call stack.\nSee which user ID causes the error in logs!"
+					}
+				},
+				{
+					"name": "Nested Insert Workflow",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"user789\",\n  \"title\": \"New Task\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/test/nested-insert",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"nested-insert"
+							]
+						},
+						"description": "Nested INSERT workflow:\n1. Fetch user profile (2 levels deep)\n2. Insert new task with user data\n\nShows call stack for INSERT operations"
+					}
+				},
+				{
+					"name": "Nested Delete Workflow",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/nested-delete/task123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"nested-delete",
+								"task123"
+							]
+						},
+						"description": "Nested DELETE workflow:\n1. Verify task exists (SELECT)\n2. Delete task if found\n\nShows call stack for both SELECT and DELETE operations"
+					}
+				},
+				{
+					"name": "Multi-Level Workflow (MOST COMPLEX)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"user999\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/test/multi-level-workflow",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"multi-level-workflow"
+							]
+						},
+						"description": "MOST COMPLEX WORKFLOW - Combines multiple workflows:\n1. Get user analytics (5 levels deep)\n2. Create nested task with profile check\n3. Process order with multiple queries\n\nThis will generate multiple error logs showing different call stacks!"
+					}
+				}
+			],
+			"description": "Complex workflows with multiple database operations and deep nesting levels"
+		},
+		{
+			"name": "Forgotten Await Tests",
+			"item": [
+				{
+					"name": "Forgotten Await Level 1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/forgotten-await-level1/123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"forgotten-await-level1",
+								"123"
+							]
+						},
+						"description": "Tests missing await (1 level):\nforgottenAwait_level1 calls selectAll() WITHOUT await\n\n**Expected Behavior:**\n- Function returns immediately\n- Error becomes unhandled promise rejection\n- Call stack is STILL logged with full trace!\n- UnhandledPromiseRejectionWarning in console"
+					}
+				},
+				{
+					"name": "Forgotten Await Level 2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/forgotten-await-level2/456",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"forgotten-await-level2",
+								"456"
+							]
+						},
+						"description": "Tests missing await (2 levels deep):\nforgottenAwait_level2 → forgottenAwait_level1 (no awaits)\n\n**Expected Behavior:**\n- 2-level call stack STILL captured!\n- Proves tracing works even without await\n- Unhandled rejection warning"
+					}
+				},
+				{
+					"name": "Mixed Await Scenario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/mixed-await/789",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"mixed-await",
+								"789"
+							]
+						},
+						"description": "Tests mixed awaited/non-awaited calls:\n- First query: NO await\n- Second query: WITH await\n\n**Expected Behavior:**\n- First error: unhandled rejection with trace\n- Second error: properly caught with trace\n- Shows both patterns in same function"
+					}
+				},
+				{
+					"name": "Fire and Forget Workflow",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/fire-and-forget/999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"fire-and-forget",
+								"999"
+							]
+						},
+						"description": "Tests multiple queries without await:\n- selectAll() - no await\n- insertData() - no await  \n- updateData() - no await\n\n**Expected Behavior:**\n- ALL THREE errors logged!\n- Each with its own call stack trace\n- Multiple unhandled rejections\n- Demonstrates robustness of tracing"
+					}
+				},
+				{
+					"name": "Partial Await Deep Nesting",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/partial-await/111",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"partial-await",
+								"111"
+							]
+						},
+						"description": "Tests partial awaits with deep nesting:\n- forgottenAwait_level2() - no await (2 levels deep)\n- selectAll() - WITH await\n\n**Expected Behavior:**\n- First shows 2-level stack (unhandled)\n- Second error is properly caught\n- Mixed behavior in complex scenario"
+					}
+				},
+				{
+					"name": "Promise Chain Without Await",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/promise-chain/222",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"promise-chain",
+								"222"
+							]
+						},
+						"description": "Tests promise chain with .then().catch():\nselectAll().then().then().catch()\n\n**Expected Behavior:**\n- Error caught in .catch() handler\n- Full call stack logged\n- No unhandled rejection (properly handled)\n- Shows alternative async pattern"
+					}
+				},
+				{
+					"name": "Correct Await (For Comparison)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/test/correct-await/333",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"test",
+								"correct-await",
+								"333"
+							]
+						},
+						"description": "Tests CORRECT implementation with proper awaits:\nawait selectAll()\nawait insertData()\n\n**Expected Behavior:**\n- Errors properly caught by try-catch\n- Full call stack logged\n- No unhandled rejections\n- THIS IS THE RIGHT WAY!\n\nCompare this with the other forgotten await tests."
+					}
+				}
+			],
+			"description": "Tests to verify call stack tracing works even when await is forgotten. Demonstrates that the solution is robust and handles both correct and incorrect async/await patterns."
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
