@@ -1,9 +1,9 @@
 - The main reason behind creating this repo is to check whether nested level Callstack can be derived for error log! 
 
-ex: 
+Problem that needs to be resolved: 
 1. If a function named "createTask" is an async function and its calling our db function "selectAll"
 2. Now selectAll is calling pool.query function!
-3. In my another existing code-base repo, we log the errord db query but one single database query might getting called at maybe 1000 places! so how to check from which particular function, the error is coming! Only one file stack path is visible that is db-functions and thats it! 
+3. We log the errored db query but one single database query might getting called at 1000 places! So how to check from which particular function, an error is getting thrown! Only one file stack path is visible that is db-functions and thats it! 
 
 So we need to check whether its possible to trace whole path with minimal code changes! Please help me to achieve this! how can we do this?
 
